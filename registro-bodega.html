@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Bodega — Gobierno Provincial</title>
+  <meta name="description" content="Registro de Bodega del Honorable Gobierno Provincial - Control de Productos Tecnológicos">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="banner-top">Honorable Gobierno Provincial — Control de Productos Tecnológicos</div>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-circle">GP</div>
+        <span class="logo-text">Gobierno Provincial</span>
+      </a>
+      <nav class="nav-desktop">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="mision-vision.html">Misión y Visión</a>
+        <a href="autoridades.html">Autoridades</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="noticias.html">Noticias</a>
+        <a href="departamentos.html">Departamentos</a>
+        <a href="normativa.html">Normativa</a>
+        <a href="registro-productos.html">Reg. Productos</a>
+        <a href="registro-bodega.html" class="active">Reg. Bodega</a>
+      </nav>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+    <nav class="nav-mobile" id="nav-mobile">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="mision-vision.html">Misión y Visión</a>
+      <a href="autoridades.html">Autoridades</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="departamentos.html">Departamentos</a>
+      <a href="normativa.html">Normativa</a>
+      <a href="registro-productos.html">Reg. Productos</a>
+      <a href="registro-bodega.html" class="active">Reg. Bodega</a>
+    </nav>
+  </header>
+
+  <section class="seccion">
+    <div class="container" style="max-width:900px">
+      <h1 class="page-title"><span class="icon">🏭</span> Registro de Bodega</h1>
+      <form class="form-section" id="form-bodega" onsubmit="registrarBodega(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="bod-producto">Producto</label>
+            <select id="bod-producto">
+              <option value="">Seleccionar producto</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bod-fecha">Fecha de Ingreso</label>
+            <input type="date" id="bod-fecha">
+          </div>
+          <div class="form-group">
+            <label for="bod-cantidad">Cantidad</label>
+            <input type="text" id="bod-cantidad" maxlength="45" placeholder="Ej: 10">
+          </div>
+          <div class="form-group">
+            <label for="bod-proveedor">Proveedor</label>
+            <input type="text" id="bod-proveedor" maxlength="45" placeholder="Ej: TechSupply">
+          </div>
+          <div class="form-group">
+            <label for="bod-bodega">Bodega</label>
+            <select id="bod-bodega">
+              <option value="Bodega Principal">Bodega Principal</option>
+              <option value="Bodega Secundaria">Bodega Secundaria</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-verde">Registrar Ingreso</button>
+      </form>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Fecha</th>
+              <th>Cantidad</th>
+              <th>Proveedor</th>
+              <th>Bodega</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-bodega">
+            <tr class="empty-row"><td colspan="7">No hay registros de bodega</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Gobierno Provincial</h3>
+          <p>Control y registro de productos tecnológicos del Honorable Gobierno Provincial.</p>
+        </div>
+        <div>
+          <h3>Enlaces Rápidos</h3>
+          <ul>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="normativa.html">Normativa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Registros</h3>
+          <ul>
+            <li><a href="registro-productos.html">Registro de Productos</a></li>
+            <li><a href="registro-bodega.html">Registro de Bodega</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Honorable Gobierno Provincial. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

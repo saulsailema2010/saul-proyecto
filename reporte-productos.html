@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Productos — Gobierno Provincial</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .reporte-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+    }
+    .reporte-filtros {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .reporte-filtros input,
+    .reporte-filtros select {
+      padding: 0.45rem 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .reporte-filtros input:focus,
+    .reporte-filtros select:focus { outline: none; border-color: #c0392b; }
+    .btns-reporte { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .btn-imprimir {
+      background: #2c3e50;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s;
+    }
+    .btn-imprimir:hover { background: #1a252f; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-left: 4px solid #c0392b;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      text-align: center;
+    }
+    .stat-card .stat-num { font-size: 2rem; font-weight: 700; color: #c0392b; line-height: 1; }
+    .stat-card .stat-label { font-size: 0.8rem; color: #666; margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .table-wrapper table thead tr th { background: #c0392b; color: #fff; font-size: 0.82rem; letter-spacing: 0.5px; }
+    .table-wrapper table tbody tr:nth-child(even) { background: #fdf5f5; }
+    .badge-cat {
+      display: inline-block;
+      background: #fde8e8;
+      color: #c0392b;
+      border-radius: 12px;
+      padding: 0.15rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .sin-datos { text-align: center; color: #999; padding: 2rem; font-style: italic; }
+    .print-header {
+      display: none;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #c0392b;
+      padding-bottom: 1rem;
+    }
+    .print-header h2 { font-size: 1.3rem; color: #c0392b; }
+    .print-header p  { font-size: 0.85rem; color: #555; margin-top: 0.2rem; }
+    @media print {
+      .banner-top, .header, .footer,
+      .reporte-controles, .stats-grid, .page-title { display: none !important; }
+      .print-header { display: block !important; }
+      body { font-size: 11pt; }
+      .table-wrapper table thead tr th {
+        background: #c0392b !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .table-wrapper table tbody tr:nth-child(even) {
+        background: #fdf5f5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .seccion { padding-top: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner-top">Honorable Gobierno Provincial — Control de Productos Tecnológicos</div>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-circle">GP</div>
+        <span class="logo-text">Gobierno Provincial</span>
+      </a>
+      <nav class="nav-desktop">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="mision-vision.html">Misión y Visión</a>
+        <a href="autoridades.html">Autoridades</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="noticias.html">Noticias</a>
+        <a href="departamentos.html">Departamentos</a>
+        <a href="normativa.html">Normativa</a>
+        <a href="registro-productos.html">Reg. Productos</a>
+        <a href="registro-bodega.html">Reg. Bodega</a>
+        <a href="reporte-productos.html" class="active">Rep. Productos</a>
+        <a href="reporte-bodega.html">Rep. Bodega</a>
+      </nav>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+    <nav class="nav-mobile" id="nav-mobile">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="mision-vision.html">Misión y Visión</a>
+      <a href="autoridades.html">Autoridades</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="departamentos.html">Departamentos</a>
+      <a href="normativa.html">Normativa</a>
+      <a href="registro-productos.html">Reg. Productos</a>
+      <a href="registro-bodega.html">Reg. Bodega</a>
+      <a href="reporte-productos.html" class="active">Rep. Productos</a>
+      <a href="reporte-bodega.html">Rep. Bodega</a>
+    </nav>
+  </header>
+
+  <section class="seccion">
+    <div class="container" style="max-width:960px">
+
+      <div class="print-header">
+        <h2>📋 Reporte de Productos Tecnológicos</h2>
+        <p>Honorable Gobierno Provincial &nbsp;|&nbsp; Generado el: <span id="fecha-impresion"></span></p>
+      </div>
+
+      <h1 class="page-title"><span class="icon">📋</span> Reporte de Productos</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">Total Productos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-categorias">0</div>
+          <div class="stat-label">Categorías</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-marcas">0</div>
+          <div class="stat-label">Marcas distintas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-filtrados">0</div>
+          <div class="stat-label">Resultados filtro</div>
+        </div>
+      </div>
+
+      <div class="reporte-controles">
+        <div class="reporte-filtros">
+          <input type="search" id="buscar" placeholder="🔍 Buscar nombre o marca..." style="width:220px" />
+          <select id="filtro-categoria">
+            <option value="">Todas las categorías</option>
+          </select>
+          <select id="filtro-marca">
+            <option value="">Todas las marcas</option>
+          </select>
+          <button onclick="limpiarFiltros()" style="padding:.45rem .9rem;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:pointer;font-size:.85rem;">✖ Limpiar</button>
+        </div>
+        <div class="btns-reporte">
+          <button class="btn-imprimir" onclick="imprimirReporte()">🖨️ Imprimir</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="tabla-reporte">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre del Producto</th>
+              <th>Categoría</th>
+              <th>Marca</th>
+              <th>Modelo</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-reporte">
+            <tr><td colspan="5" class="sin-datos">⏳ Cargando productos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Gobierno Provincial</h3>
+          <p>Control y registro de productos tecnológicos del Honorable Gobierno Provincial.</p>
+        </div>
+        <div>
+          <h3>Enlaces Rápidos</h3>
+          <ul>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="normativa.html">Normativa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Registros</h3>
+          <ul>
+            <li><a href="registro-productos.html">Registro de Productos</a></li>
+            <li><a href="registro-bodega.html">Registro de Bodega</a></li>
+            <li><a href="reporte-productos.html">Reporte de Productos</a></li>
+            <li><a href="reporte-bodega.html">Reporte de Bodega</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Honorable Gobierno Provincial. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let todosLosProductos = [];
+
+    async function cargarProductos() {
+      try {
+        const res = await fetch('/api/productos');
+        todosLosProductos = await res.json();
+        poblarFiltros(todosLosProductos);
+        actualizarStats(todosLosProductos, todosLosProductos);
+        renderTabla(todosLosProductos);
+      } catch (err) {
+        document.getElementById('tbody-reporte').innerHTML =
+          `<tr><td colspan="5" class="sin-datos">❌ Error al cargar productos: ${err.message}</td></tr>`;
+      }
+    }
+
+    function poblarFiltros(productos) {
+      const categorias = [...new Set(productos.map(p => p.categoria).filter(Boolean))].sort();
+      const marcas     = [...new Set(productos.map(p => p.marca).filter(Boolean))].sort();
+      const selCat     = document.getElementById('filtro-categoria');
+      const selMarca   = document.getElementById('filtro-marca');
+      categorias.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c;
+        selCat.appendChild(opt);
+      });
+      marcas.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m; opt.textContent = m;
+        selMarca.appendChild(opt);
+      });
+    }
+
+    function actualizarStats(todos, filtrados) {
+      document.getElementById('stat-total').textContent     = todos.length;
+      document.getElementById('stat-filtrados').textContent = filtrados.length;
+      document.getElementById('stat-categorias').textContent =
+        new Set(todos.map(p => p.categoria).filter(Boolean)).size;
+      document.getElementById('stat-marcas').textContent =
+        new Set(todos.map(p => p.marca).filter(Boolean)).size;
+    }
+
+    function renderTabla(productos) {
+      const tbody = document.getElementById('tbody-reporte');
+      if (!productos.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="sin-datos">No se encontraron productos con los filtros aplicados.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = productos.map(p => `
+        <tr>
+          <td style="font-family:monospace">${p.idproducto}</td>
+          <td><strong>${p.nombre_producto || '—'}</strong></td>
+          <td>${p.categoria ? `<span class="badge-cat">${p.categoria}</span>` : '—'}</td>
+          <td>${p.marca || '—'}</td>
+          <td>${p.modelo || '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function aplicarFiltros() {
+      const buscar   = document.getElementById('buscar').value.toLowerCase().trim();
+      const catFil   = document.getElementById('filtro-categoria').value;
+      const marcaFil = document.getElementById('filtro-marca').value;
+      const resultado = todosLosProductos.filter(p => {
+        const coincideBuscar = !buscar ||
+          (p.nombre_producto || '').toLowerCase().includes(buscar) ||
+          (p.marca || '').toLowerCase().includes(buscar) ||
+          (p.modelo || '').toLowerCase().includes(buscar);
+        const coincideCat   = !catFil   || p.categoria === catFil;
+        const coincideMarca = !marcaFil || p.marca === marcaFil;
+        return coincideBuscar && coincideCat && coincideMarca;
+      });
+      actualizarStats(todosLosProductos, resultado);
+      renderTabla(resultado);
+    }
+
+    function limpiarFiltros() {
+      document.getElementById('buscar').value = '';
+      document.getElementById('filtro-categoria').value = '';
+      document.getElementById('filtro-marca').value = '';
+      aplicarFiltros();
+    }
+
+    function imprimirReporte() {
+      document.getElementById('fecha-impresion').textContent =
+        new Date().toLocaleDateString('es-EC', { year:'numeric', month:'long', day:'2-digit' });
+      window.print();
+    }
+
+    document.getElementById('buscar').addEventListener('input', aplicarFiltros);
+    document.getElementById('filtro-categoria').addEventListener('change', aplicarFiltros);
+    document.getElementById('filtro-marca').addEventListener('change', aplicarFiltros);
+
+    cargarProductos();
+  </script>
+</body>
+</html>

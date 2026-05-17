@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Bodega — Gobierno Provincial</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .selector-bodega {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .btn-bodega {
+      flex: 1;
+      min-width: 200px;
+      padding: 1rem 1.5rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #555;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: center;
+    }
+    .btn-bodega:hover {
+      border-color: #c0392b;
+      color: #c0392b;
+      background: #fdf5f5;
+    }
+    .btn-bodega.activo {
+      border-color: #c0392b;
+      background: #c0392b;
+      color: #fff;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-left: 4px solid #c0392b;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      text-align: center;
+    }
+    .stat-card .stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #c0392b;
+      line-height: 1;
+    }
+    .stat-card .stat-label {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-bodega {
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-principal { background: #e8f5e9; color: #1b5e20; }
+    .badge-secundaria { background: #e3f2fd; color: #0d47a1; }
+    .badge-cat {
+      display: inline-block;
+      background: #fde8e8;
+      color: #c0392b;
+      border-radius: 12px;
+      padding: 0.15rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .table-wrapper table thead tr th {
+      background: #c0392b;
+      color: #fff;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+    }
+    .table-wrapper table tbody tr:nth-child(even) { background: #fdf5f5; }
+    .sin-datos {
+      text-align: center;
+      color: #999;
+      padding: 2rem;
+      font-style: italic;
+    }
+    .bodega-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: 1rem 1.2rem;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-left: 5px solid #c0392b;
+      border-radius: 8px;
+    }
+    .bodega-header h2 { font-size: 1.1rem; font-weight: 700; color: #c0392b; margin: 0; }
+    .bodega-header p  { font-size: 0.85rem; color: #666; margin: 0; }
+    .reporte-filtros {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .reporte-filtros input {
+      padding: 0.45rem 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .reporte-filtros input:focus { outline: none; border-color: #c0392b; }
+    .btn-imprimir {
+      background: #2c3e50;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s;
+    }
+    .btn-imprimir:hover { background: #1a252f; }
+    .controles-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .print-header {
+      display: none;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #c0392b;
+      padding-bottom: 1rem;
+    }
+    .print-header h2 { font-size: 1.3rem; color: #c0392b; }
+    .print-header p  { font-size: 0.85rem; color: #555; margin-top: 0.2rem; }
+    @media print {
+      .banner-top, .header, .footer,
+      .selector-bodega, .stats-grid, .page-title,
+      .controles-bar, .bodega-header { display: none !important; }
+      .print-header { display: block !important; }
+      body { font-size: 11pt; }
+      .table-wrapper table thead tr th {
+        background: #c0392b !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .table-wrapper table tbody tr:nth-child(even) {
+        background: #fdf5f5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .seccion { padding-top: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner-top">Honorable Gobierno Provincial — Control de Productos Tecnológicos</div>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-circle">GP</div>
+        <span class="logo-text">Gobierno Provincial</span>
+      </a>
+      <nav class="nav-desktop">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="mision-vision.html">Misión y Visión</a>
+        <a href="autoridades.html">Autoridades</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="noticias.html">Noticias</a>
+        <a href="departamentos.html">Departamentos</a>
+        <a href="normativa.html">Normativa</a>
+        <a href="registro-productos.html">Reg. Productos</a>
+        <a href="registro-bodega.html">Reg. Bodega</a>
+        <a href="reporte-productos.html">Rep. Productos</a>
+        <a href="reporte-bodega.html" class="active">Rep. Bodega</a>
+      </nav>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+    <nav class="nav-mobile" id="nav-mobile">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="mision-vision.html">Misión y Visión</a>
+      <a href="autoridades.html">Autoridades</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="departamentos.html">Departamentos</a>
+      <a href="normativa.html">Normativa</a>
+      <a href="registro-productos.html">Reg. Productos</a>
+      <a href="registro-bodega.html">Reg. Bodega</a>
+      <a href="reporte-productos.html">Rep. Productos</a>
+      <a href="reporte-bodega.html" class="active">Rep. Bodega</a>
+    </nav>
+  </header>
+
+  <section class="seccion">
+    <div class="container" style="max-width:1000px">
+
+      <div class="print-header">
+        <h2 id="print-titulo">📦 Reporte de Bodega</h2>
+        <p>Honorable Gobierno Provincial &nbsp;|&nbsp; Generado el: <span id="fecha-impresion"></span></p>
+      </div>
+
+      <h1 class="page-title"><span class="icon">🏭</span> Reporte de Bodega</h1>
+
+      <div class="selector-bodega">
+        <button class="btn-bodega activo" id="btn-principal" onclick="seleccionarBodega('Bodega Principal')">
+          🏢 Bodega Principal
+        </button>
+        <button class="btn-bodega" id="btn-secundaria" onclick="seleccionarBodega('Bodega Secundaria')">
+          🏬 Bodega Secundaria
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-registros">0</div>
+          <div class="stat-label">Registros en bodega</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-productos-distintos">0</div>
+          <div class="stat-label">Productos distintos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-cantidad-total">0</div>
+          <div class="stat-label">Unidades totales</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-proveedores">0</div>
+          <div class="stat-label">Proveedores</div>
+        </div>
+      </div>
+
+      <div class="bodega-header">
+        <div>
+          <h2 id="titulo-bodega">🏢 Bodega Principal</h2>
+          <p id="subtitulo-bodega">Mostrando todos los ingresos registrados en Bodega Principal</p>
+        </div>
+      </div>
+
+      <div class="controles-bar">
+        <div class="reporte-filtros">
+          <input type="search" id="buscar" placeholder="🔍 Buscar producto o proveedor..." style="width:260px" />
+          <button onclick="limpiarBusqueda()" style="padding:.45rem .9rem;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:pointer;font-size:.85rem;">✖ Limpiar</button>
+        </div>
+        <button class="btn-imprimir" onclick="imprimirReporte()">🖨️ Imprimir reporte</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Fecha Ingreso</th>
+              <th>Cantidad</th>
+              <th>Proveedor</th>
+              <th>Bodega</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-reporte-bodega">
+            <tr><td colspan="7" class="sin-datos">⏳ Cargando datos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Gobierno Provincial</h3>
+          <p>Control y registro de productos tecnológicos del Honorable Gobierno Provincial.</p>
+        </div>
+        <div>
+          <h3>Enlaces Rápidos</h3>
+          <ul>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="normativa.html">Normativa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Registros</h3>
+          <ul>
+            <li><a href="registro-productos.html">Registro de Productos</a></li>
+            <li><a href="registro-bodega.html">Registro de Bodega</a></li>
+            <li><a href="reporte-productos.html">Reporte de Productos</a></li>
+            <li><a href="reporte-bodega.html">Reporte de Bodega</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Honorable Gobierno Provincial. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let todosLosRegistros = [];
+    let bodegaActual = 'Bodega Principal';
+
+    async function cargarDatosBodega() {
+      try {
+        const res = await fetch('/api/bodega');
+        todosLosRegistros = await res.json();
+        renderReporte();
+      } catch (err) {
+        document.getElementById('tbody-reporte-bodega').innerHTML =
+          `<tr><td colspan="7" class="sin-datos">❌ Error al cargar datos: ${err.message}</td></tr>`;
+      }
+    }
+
+    function seleccionarBodega(bodega) {
+      bodegaActual = bodega;
+      document.getElementById('btn-principal').classList.toggle('activo', bodega === 'Bodega Principal');
+      document.getElementById('btn-secundaria').classList.toggle('activo', bodega === 'Bodega Secundaria');
+      const esPrincipal = bodega === 'Bodega Principal';
+      document.getElementById('titulo-bodega').textContent = esPrincipal ? '🏢 Bodega Principal' : '🏬 Bodega Secundaria';
+      document.getElementById('subtitulo-bodega').textContent = `Mostrando todos los ingresos registrados en ${bodega}`;
+      document.getElementById('buscar').value = '';
+      renderReporte();
+    }
+
+    function renderReporte() {
+      const buscar = document.getElementById('buscar').value.toLowerCase().trim();
+      const filtrados = todosLosRegistros.filter(b => {
+        const coincideBodega = (b.bodegacol || '').toLowerCase() === bodegaActual.toLowerCase();
+        const coincideBuscar = !buscar ||
+          (b.nombre_producto || '').toLowerCase().includes(buscar) ||
+          (b.proveedor || '').toLowerCase().includes(buscar);
+        return coincideBodega && coincideBuscar;
+      });
+      actualizarStats(filtrados);
+      const tbody = document.getElementById('tbody-reporte-bodega');
+      if (!filtrados.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="sin-datos">No hay registros en ${bodegaActual}.</td></tr>`;
+        return;
+      }
+      const esPrincipal = bodegaActual === 'Bodega Principal';
+      tbody.innerHTML = filtrados.map(b => `
+        <tr>
+          <td style="font-family:monospace">${b.id_ingreso}</td>
+          <td><strong>${b.nombre_producto || '—'}</strong></td>
+          <td>${b.categoria ? `<span class="badge-cat">${b.categoria}</span>` : '—'}</td>
+          <td>${b.fecha_ingreso || '—'}</td>
+          <td><strong>${b.cantidad || '—'}</strong></td>
+          <td>${b.proveedor || '—'}</td>
+          <td><span class="badge-bodega ${esPrincipal ? 'badge-principal' : 'badge-secundaria'}">${b.bodegacol || '—'}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function actualizarStats(registros) {
+      document.getElementById('stat-registros').textContent = registros.length;
+      document.getElementById('stat-productos-distintos').textContent =
+        new Set(registros.map(b => b.id_producto).filter(Boolean)).size;
+      const totalUnidades = registros.reduce((acc, b) => acc + (parseInt(b.cantidad) || 0), 0);
+      document.getElementById('stat-cantidad-total').textContent = totalUnidades;
+      document.getElementById('stat-proveedores').textContent =
+        new Set(registros.map(b => b.proveedor).filter(Boolean)).size;
+    }
+
+    function limpiarBusqueda() {
+      document.getElementById('buscar').value = '';
+      renderReporte();
+    }
+
+    function imprimirReporte() {
+      document.getElementById('print-titulo').textContent = `📦 Reporte — ${bodegaActual}`;
+      document.getElementById('fecha-impresion').textContent =
+        new Date().toLocaleDateString('es-EC', { year: 'numeric', month: 'long', day: '2-digit' });
+      window.print();
+    }
+
+    document.getElementById('buscar').addEventListener('input', renderReporte);
+    cargarDatosBodega();
+  </script>
+</body>
+</html>

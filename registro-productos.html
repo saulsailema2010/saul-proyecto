@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Productos — Gobierno Provincial</title>
+  <meta name="description" content="Registro de Productos del Honorable Gobierno Provincial - Control de Productos Tecnológicos">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="banner-top">Honorable Gobierno Provincial — Control de Productos Tecnológicos</div>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-circle">GP</div>
+        <span class="logo-text">Gobierno Provincial</span>
+      </a>
+      <nav class="nav-desktop">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="mision-vision.html">Misión y Visión</a>
+        <a href="autoridades.html">Autoridades</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="noticias.html">Noticias</a>
+        <a href="departamentos.html">Departamentos</a>
+        <a href="normativa.html">Normativa</a>
+        <a href="registro-productos.html" class="active">Reg. Productos</a>
+        <a href="registro-bodega.html">Reg. Bodega</a>
+      </nav>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+    <nav class="nav-mobile" id="nav-mobile">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="mision-vision.html">Misión y Visión</a>
+      <a href="autoridades.html">Autoridades</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="departamentos.html">Departamentos</a>
+      <a href="normativa.html">Normativa</a>
+      <a href="registro-productos.html" class="active">Reg. Productos</a>
+      <a href="registro-bodega.html">Reg. Bodega</a>
+    </nav>
+  </header>
+
+  <section class="seccion">
+    <div class="container" style="max-width:900px">
+      <h1 class="page-title"><span class="icon">📦</span> Registro de Productos</h1>
+      <form class="form-section" id="form-producto" onsubmit="registrarProducto(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="prod-nombre">Nombre del Producto *</label>
+            <input type="text" id="prod-nombre" maxlength="45" placeholder="Ej: Laptop Dell" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-categoria">Categoría</label>
+            <input type="text" id="prod-categoria" maxlength="45" placeholder="Ej: Computador">
+          </div>
+          <div class="form-group">
+            <label for="prod-marca">Marca</label>
+            <input type="text" id="prod-marca" maxlength="45" placeholder="Ej: Dell">
+          </div>
+          <div class="form-group">
+            <label for="prod-modelo">Modelo</label>
+            <input type="text" id="prod-modelo" maxlength="45" placeholder="Ej: Latitude 5540">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-rojo">Registrar Producto</button>
+      </form>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Marca</th>
+              <th>Modelo</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-productos">
+            <tr class="empty-row"><td colspan="6">No hay productos registrados</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Gobierno Provincial</h3>
+          <p>Control y registro de productos tecnológicos del Honorable Gobierno Provincial.</p>
+        </div>
+        <div>
+          <h3>Enlaces Rápidos</h3>
+          <ul>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="normativa.html">Normativa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Registros</h3>
+          <ul>
+            <li><a href="registro-productos.html">Registro de Productos</a></li>
+            <li><a href="registro-bodega.html">Registro de Bodega</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Honorable Gobierno Provincial. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
